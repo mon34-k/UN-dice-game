@@ -24,8 +24,27 @@ class GameRulesTests(unittest.TestCase):
  def test_reach_finish_wins(self,mock):
   self.g.players[0]['position']=30
   s=self.g.roll(); self.assertTrue(s['finished']); self.assertEqual(s['winner'],0); self.assertEqual(s['finish_reason'],'finish')
+
+ @patch('game_logic.random.randint',return_value=1)
+ def test_event_effect_is_included_in_log_summary(self,mock):
+  state=self.g.roll()
+  record=state['log'][-1]
+  self.assertEqual(record['tile']['type'],'event')
+  self.assertIn('觸發 SDGs 事件',record['summary'])
+  self.assertIn('事件效果',record['summary'])
+  self.assertIn('目前位置',record['summary'])
  def test_move_never_below_start(self):
   movement=self.g._move(self.g.players[0],-100); self.assertEqual(movement['to'],0)
+ @unittest.skipIf(app is None, "Flask unavailable in test environment; install requirements.txt")
+ def test_browser_sessions_have_separate_games(self):
+  client_a=app.test_client(); client_b=app.test_client()
+  a=client_a.post('/api/setup',json={'players':SPECS}).get_json()
+  b_specs=[{"name":"C","character":"地球守護者"},{"name":"D","character":"聯合國實習生"}]
+  b=client_b.post('/api/setup',json={'players':b_specs}).get_json()
+  self.assertNotEqual(a['game_id'],b['game_id'])
+  self.assertEqual(client_a.get('/api/state').get_json()['players'][0]['name'],'A')
+  self.assertEqual(client_b.get('/api/state').get_json()['players'][0]['name'],'C')
+
  @unittest.skipIf(app is None, "Flask unavailable in test environment; install requirements.txt")
  def test_api_setup_start_state(self):
   client=app.test_client(); r=client.post('/api/setup',json={'players':SPECS}); self.assertEqual(r.status_code,200)

@@ -58,6 +58,28 @@ class Game:
         roll=random.randint(1,6); self.last_roll=roll; old=p["position"]
         movement=self._move(p,roll); record={"type":"turn","player":p["name"],"character":p["character"],"roll":roll,"movement":movement,"tile":None}
         if p["position"]<FINISH_POSITION: record["tile"]=self._tile(p)
+        # Store a human-readable summary as well as structured details so the
+        # browser event feed can show BOTH the dice movement and the tile effect.
+        tile = record.get("tile")
+        summary = f"{p['name']}（{p['character']}）擲出 {roll} 點：第 {old} 格 → 第 {movement['to']} 格"
+        if tile:
+            if tile["type"] == "event":
+                effect = tile.get("effect") or {}
+                summary += f"；觸發 SDGs 事件「{tile['event']}」；事件效果：第 {effect.get('from')} 格 → 第 {effect.get('to')} 格"
+            else:
+                card = tile.get("card", {})
+                kind_name = "機會卡" if tile["type"] == "opportunity" else "命運卡"
+                summary += f"；抽取{kind_name}「{card.get('event', '卡片')}」"
+                effect = tile.get("effect")
+                if isinstance(effect, list):
+                    summary += "；自己與右手邊玩家各後退 2 格"
+                elif isinstance(effect, dict):
+                    summary += f"；卡片效果：第 {effect.get('from')} 格 → 第 {effect.get('to')} 格"
+        summary += f"；目前位置：第 {p['position']} 格"
+        if tile and tile.get("other_player"):
+            summary += f"；同時影響 {tile['other_player']}"
+        record["summary"] = summary
+        record["final_position"] = p["position"]
         self.log.append(record)
         if p["position"]>=FINISH_POSITION: self.finished=True; self.winner=p["id"]; self.finish_reason="finish"
         self._advance()
