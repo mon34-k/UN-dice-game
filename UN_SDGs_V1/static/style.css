@@ -26,3 +26,14 @@
 .log-event .log-detail>b{color:#9a4d08;background:#ffe5c2}
 .log-card .log-detail>b{color:#75459a;background:#f0e3fa}
 @media(max-width:540px){.character-portrait{width:58px;min-width:58px;height:72px}.portrait-name{font-size:9px}.board-token b{font-size:7px;max-width:43px}.board-token i{font-size:17px}}
+
+/* V2.0: static procedural 3D board and character stage */
+.scene3d{width:100%;min-height:300px;border:1px solid #c7dfc0;border-radius:18px;overflow:hidden;background:linear-gradient(#bfe8f8,#dff2d5);box-shadow:inset 0 2px 14px #31583a12}
+.scene3d canvas{display:block;width:100%;height:auto;outline:none}
+.scene-caption{margin:10px 2px 14px;line-height:1.6}
+.map-index{border:1px solid #dce9d7;border-radius:12px;background:#f8fbf5;padding:10px 12px;margin:10px 0}
+.map-index summary{font-weight:800;color:#32683f;cursor:pointer}
+.map-index .board{margin-top:12px}
+@media(max-width:600px){.scene3d{min-height:270px}.scene-caption{font-size:12px}}
+
+.scene3d-fallback{min-height:260px;display:grid;place-items:center;text-align:center;padding:28px;color:#315b3e;font-weight:800;line-height:1.7;background:linear-gradient(145deg,#e5f4dc,#d5ecf5)}
