@@ -23,6 +23,61 @@
   function labelSprite(text,background='#174e38',foreground='#fff',scale=1){const c=document.createElement('canvas');c.width=512;c.height=128;const ctx=c.getContext('2d');ctx.fillStyle=background;ctx.beginPath();ctx.roundRect(8,8,496,112,26);ctx.fill();ctx.strokeStyle='rgba(255,255,255,.9)';ctx.lineWidth=5;ctx.stroke();ctx.fillStyle=foreground;ctx.font='bold 54px sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(String(text).slice(0,18),256,65,460);const tex=new THREE.CanvasTexture(c);tex.colorSpace=THREE.SRGBColorSpace;const sprite=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,transparent:true,depthTest:true,depthWrite:false}));sprite.scale.set(1.65*scale,.42*scale,1);return sprite;}
   function addTree(parent,x,z,size=1){cylinder(parent,.10*size,.16*size,.75*size,mat(0x795637),x,.38*size,z);sphere(parent,.52*size,mat(0x4e9b55),x,.95*size,z,1,1.12,1);sphere(parent,.34*size,mat(0x79bb61),x-.2*size,1.18*size,z+.03*size);}
   function addBush(parent,x,z){[0x4b9850,0x6eae58,0x8ac56b].forEach((c,i)=>sphere(parent,.22,mat(c),x+(-.18+i*.18),.18,z,1.15,.85,1));}
+  // Polished, stylized futuristic city scenery. These props frame the board
+  // instead of covering playable tiles or the character movement lanes.
+  function addSkyscraper(parent,x,z,height=5.2,width=1.65,color=0x8bc7d8,variant=0){
+    const g=new THREE.Group();g.position.set(x,0,z);parent.add(g);
+    const glass=mat(color,.24,.28),edge=mat(0xd8edf0,.3,.48),darkGlass=mat(0x244c68,.2,.38),glow=mat(0x9deaff,.24,.18),roof=mat(0x456b7b,.35,.42);
+    const base=box(g,width*.94,.34,width*.94,mat(0x9aaeb0,.55,.25),0,.17,0);base.scale.y=1;
+    const body=box(g,width,height,width*.82,glass,0,.34+height/2,0);
+    // Narrow corner columns and horizontal floor bands give the tower depth.
+    for(const side of [-1,1]){
+      box(g,.10,height+.08,width*.88,edge,side*(width/2-.07),.34+height/2,0);
+      box(g,width*.92,.075,.075,edge,0,.42+height*.35,side*(width*.41));
+      box(g,width*.92,.075,.075,edge,0,.42+height*.68,side*(width*.41));
+    }
+    const floors=Math.max(5,Math.floor(height/.48));
+    for(let f=0;f<floors;f++){
+      const yy=.62+f*(height-.55)/floors;
+      for(let c=0;c<3;c++){
+        const xx=(c-1)*width*.27;
+        box(g,width*.17,.23,.035,(f+c+variant)%4===0?glow:darkGlass,xx,yy,width*.414);
+        box(g,.035,.23,width*.035,edge,xx+width*.095,yy,width*.435);
+      }
+    }
+    // A stepped crown and antenna silhouette make each building distinct.
+    box(g,width*.72,.22,width*.66,roof,0,.34+height+.10,0);
+    if(variant%2===0){box(g,width*.34,.65,width*.34,glass,0,.34+height+.50,0);cylinder(g,.025,.025,.85,edge,width*.20,.34+height+1.12,0);sphere(g,.09,glow,width*.20,.34+height+1.58,0);}
+    else {cylinder(g,.035,.035,.8,edge,0,.34+height+.48,0);sphere(g,.14,glow,0,.34+height+.92,0);}
+    // Side fins and a luminous entrance.
+    box(g,.12,height*.72,.12,edge,-width*.58,.34+height*.48,0);
+    box(g,.12,height*.55,.12,edge,width*.58,.34+height*.40,0);
+    box(g,width*.26,.62,.045,glow,0,.65,width*.414);
+    return g;
+  }
+  function addMetalTree(parent,x,z,size=1){
+    const g=new THREE.Group();g.position.set(x,0,z);g.scale.setScalar(size);parent.add(g);
+    const steel=mat(0x9bb8c3,.28,.78),bright=mat(0xd8e8e9,.2,.82),blue=mat(0x4d91a8,.25,.72),leaf=mat(0x69b8c2,.28,.62),light=mat(0xbaf5ff,.2,.25);
+    cylinder(g,.16,.23,1.45,steel,0,.73,0,10);
+    cylinder(g,.11,.15,.62,bright,0,1.52,0,10);
+    const branches=[[-.48,1.68,.02,-.42],[.48,1.78,.02,.42],[-.22,2.02,.02,-.20],[.25,2.10,.02,.24],[0,2.24,0,0]];
+    branches.forEach(([bx,by,bz,lean],i)=>{const b=cylinder(g,.055,.09,.82,steel,bx*.5,by,bz,8);b.rotation.z=lean;const joint=sphere(g,.13,bright,bx,by+.36,bz,1,1,1);joint.castShadow=true;const panel=box(g,.34,.12,.48,i%2?blue:leaf,bx*1.18,by+.62,bz);panel.rotation.z=lean*.55;panel.rotation.y=i*.42; sphere(g,.045,light,bx*1.18,by+.70,bz+.06);});
+    // Small circular metal canopy leaves, arranged like a mechanical crown.
+    for(let i=0;i<6;i++){const a=i*Math.PI/3;const petal=box(g,.23,.08,.43,i%2?leaf:bright,Math.cos(a)*.48,2.28,Math.sin(a)*.48);petal.rotation.y=-a;petal.rotation.z=Math.cos(a)*-.22;}
+    const foot=cylinder(g,.29,.34,.16,mat(0x536e78,.4,.68),0,.08,0,10);foot.scale.z=.8;
+    return g;
+  }
+  function addAlienShip(parent,x,y,z,size=1){
+    const ship=new THREE.Group();ship.position.set(x,y,z);ship.scale.setScalar(size);parent.add(ship);
+    const hull=mat(0x718c9d,.24,.72),rim=mat(0xd4e8ed,.2,.8),glass=mat(0x3f8ea8,.14,.42),glow=mat(0x70f2ff,.18,.25),gold=mat(0xffd36e,.22,.48);
+    const saucer=new THREE.Mesh(new THREE.SphereGeometry(1,32,20),hull);saucer.scale.set(2.0,.34,1.45);saucer.position.y=0;saucer.castShadow=true;ship.add(saucer);
+    const top=new THREE.Mesh(new THREE.SphereGeometry(.82,28,18,0,Math.PI*2,0,Math.PI/2),glass);top.scale.set(1,.92,.88);top.position.y=.20;top.castShadow=true;ship.add(top);
+    const ring=new THREE.Mesh(new THREE.TorusGeometry(1.62,.095,12,64),rim);ring.rotation.x=Math.PI/2;ring.scale.set(1,.76,1);ring.position.y=-.04;ship.add(ring);
+    for(let i=0;i<12;i++){const a=i*Math.PI/6;const lamp=sphere(ship,.105,i%3===0?gold:glow,Math.cos(a)*1.67,-.10,Math.sin(a)*1.18);lamp.material.emissive=new THREE.Color(i%3===0?0x7a3d00:0x087d91);lamp.material.emissiveIntensity=.65;}
+    const beamMat=new THREE.MeshBasicMaterial({color:0x83edff,transparent:true,opacity:.12,depthWrite:false,side:THREE.DoubleSide});const beam=new THREE.Mesh(new THREE.ConeGeometry(1.12,3.1,32,1,true),beamMat);beam.position.y=-1.72;ship.add(beam);
+    const core=sphere(ship,.18,gold,0,-.38,0,1,.65,1);core.material.emissive=new THREE.Color(0x9b5a00);core.material.emissiveIntensity=.4;
+    return ship;
+  }
   function addUNBuilding(parent){
     const g=new THREE.Group();g.position.set(-5.25,.05,-4.55);parent.add(g);
     box(g,2.8,1.85,.72,mat(0xdce7ed),0,.94,0);box(g,3.0,.18,.86,mat(0x4c7893),0,1.92,0);
@@ -43,7 +98,22 @@
   function createBoard(){boardGroup=new THREE.Group();root.add(boardGroup);box(boardGroup,15.2,.24,10.1,mat(0x8bc96b),0,-.22,0);box(boardGroup,11.8,.08,8.25,mat(0xead9b7),0,-.055,0);const tileMaterials={event:mat(0xd8efc8),opportunity:mat(0xe9c9f2),destiny:mat(0xffd5a1),start:mat(0xffd46f),finish:mat(0xffc24c)};const tileEdges={event:mat(0x5e9d59),opportunity:mat(0xa86dc1),destiny:mat(0xe38b3c),start:mat(0xb98124),finish:mat(0xb98124)};tileMap={};
     function addTile(pos,x,z,type,title){const tile=new THREE.Group();tile.position.set(x,0,z);boardGroup.add(tile);tileMap[pos]=tile;box(tile,1.92,.22,1.02,tileMaterials[type],0,.12,0);box(tile,1.96,.055,1.06,tileEdges[type],0,.255,0);box(tile,1.82,.035,.91,tileMaterials[type],0,.29,0);const number=labelSprite(pos===35?'終點':pos===0?'起點':String(pos),type==='opportunity'?'#8b56a7':type==='destiny'?'#bd702b':'#28633f','#fff',.68);number.position.set(-.66,.42,-.30);tile.add(number);const name=labelSprite(title,'#fff','#24452f',.43);name.position.set(.12,.42,.20);tile.add(name);}
     for(let p=1;p<=34;p++){const row=Math.floor((p-1)/5),ci=(p-1)%5,col=row%2===0?ci:4-ci,x=(col-2)*2.02,z=(3-row)*1.12,type=opportunity.has(p)?'opportunity':destiny.has(p)?'destiny':'event';addTile(p,x,z,type,opportunity.has(p)?'機會卡':destiny.has(p)?'命運卡':(eventNames[p]||'SDGs 任務'));}
-    addTile(0,-6.15,3.36,'start','出差起點');addTile(35,4.04,-3.36,'finish','任務終點');[[-6.2,-3.9],[-5.8,3.9],[5.8,3.9],[6.1,-3.9],[-3.9,4.15],[3.9,4.15]].forEach(([x,z],i)=>addTree(boardGroup,x,z,.8+(i%2)*.15));[[-4.7,-4.2],[4.6,-4.2],[-6.4,1.8],[6.4,1.7]].forEach(([x,z])=>addBush(boardGroup,x,z));addUNBuilding(boardGroup);addWindTurbine(boardGroup,6.7,-4.15,.82);addWindTurbine(boardGroup,-7.0,-4.35,.68);addSolarArray(boardGroup,6.3,2.85);sphere(boardGroup,.58,mat(0x4e9fce,.45),5.72,1.05,4.35,1,1,.28);sphere(boardGroup,.59,mat(0x6ab75e),5.72,1.05,4.32,.56,.95,.18);}
+    addTile(0,-6.15,3.36,'start','出差起點');addTile(35,4.04,-3.36,'finish','任務終點');
+    // Mechanical iron trees replace the ordinary trees around the board.
+    [[-6.2,-3.9,.82],[-5.8,3.9,.78],[5.8,3.9,.88],[6.1,-3.9,.82],[-3.9,4.15,.72],[3.9,4.15,.76],[-8.0,1.9,.95],[8.0,1.9,.95]].forEach(([x,z,size])=>addMetalTree(boardGroup,x,z,size));
+    [[-4.7,-4.2],[4.6,-4.2],[-6.4,1.8],[6.4,1.7]].forEach(([x,z])=>addBush(boardGroup,x,z));
+    // Futuristic skyline behind the far edge and on both sides of the playfield.
+    addSkyscraper(boardGroup,-8.65,-7.0,6.8,1.75,0x79b7d0,0);
+    addSkyscraper(boardGroup,-6.25,-7.75,4.9,1.45,0x9acbd5,1);
+    addSkyscraper(boardGroup,-3.85,-7.25,5.8,1.55,0x6e9fb9,2);
+    addSkyscraper(boardGroup,3.9,-7.65,5.2,1.55,0x8fc6d1,3);
+    addSkyscraper(boardGroup,6.35,-7.15,7.1,1.8,0x729ebd,4);
+    addSkyscraper(boardGroup,8.65,-5.8,5.6,1.55,0x9bcbd5,5);
+    addSkyscraper(boardGroup,-8.8,5.1,4.2,1.45,0x82b4c7,6);
+    addUNBuilding(boardGroup);addWindTurbine(boardGroup,6.7,-4.15,.82);addWindTurbine(boardGroup,-7.0,-4.35,.68);addSolarArray(boardGroup,6.3,2.85);
+    // A hovering alien craft adds a playful sci-fi landmark above the skyline.
+    const ufo=addAlienShip(boardGroup,4.9,6.25,-5.4,.88);ufo.rotation.y=-.28;
+    sphere(boardGroup,.58,mat(0x4e9fce,.45),5.72,1.05,4.35,1,1,.28);sphere(boardGroup,.59,mat(0x6ab75e),5.72,1.05,4.32,.56,.95,.18);}
   function createCharacter(player){const s=roleStyle[player.character]||roleStyle['研究員'],g=new THREE.Group(),main=mat(s.main),accent=mat(s.accent),dark=mat(s.dark),skin=mat(0xf0c49c),shoe=mat(0x34383b),white=mat(0xf6f6ec),metal=mat(0x9daeb4,.35,.55);
     const legL=new THREE.Group(),legR=new THREE.Group();legL.position.set(-.16,.66,0);legR.position.set(.16,.66,0);g.add(legL,legR);box(legL,.20,.48,.22,dark,0,-.20,0);box(legL,.25,.20,.34,shoe,0,-.47,0);box(legR,.20,.48,.22,dark,0,-.20,0);box(legR,.25,.20,.34,shoe,0,-.47,0);
     box(g,.68,.72,.38,main,0,1.02,0);box(g,.70,.13,.40,accent,0,.77,.01);box(g,.18,.36,.04,accent,-.20,1.03,.205);
