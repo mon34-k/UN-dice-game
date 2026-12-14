@@ -210,3 +210,8 @@
 @keyframes empty-pocket-shake{0%,100%{transform:translateY(0) rotate(0)}25%{transform:translateY(-3px) rotate(-5deg)}75%{transform:translateY(1px) rotate(5deg)}}
 @media(max-width:640px){.salary-celebration{top:13%}.salary-badge{padding:4px 7px}.empty-pocket{padding:3px 5px}}
 @media(prefers-reduced-motion:reduce){.salary-badge,.salary-celebration,.empty-pocket{transition:none!important;animation:none!important}}
+
+/* V5.9 — clearly announce the dice result before the pawn starts moving */
+.dice-display.roll-result{font-size:clamp(22px,3vw,30px);font-weight:1000;color:#fff;background:linear-gradient(135deg,#1c6844,#39a568);border:3px solid #ffe08a;box-shadow:0 0 0 5px #f4d77a55,0 8px 22px #174e3840;animation:dice-result-pop .38s cubic-bezier(.2,.85,.25,1.25) both}
+@keyframes dice-result-pop{0%{transform:scale(.72);opacity:.35}100%{transform:scale(1);opacity:1}}
+#turnPrompt{font-weight:900}

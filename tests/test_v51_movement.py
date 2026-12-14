@@ -3,10 +3,14 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def test_dice_result_is_not_revealed_during_animation():
+def test_dice_result_is_announced_before_player_movement():
     source = (ROOT / "static" / "game.js").read_text(encoding="utf-8")
-    assert "$('lastRoll').textContent=busy?'—'" in source
-    assert "$('diceDisplay').textContent='🎲'" in source
+    roll = source[source.index("$('rollBtn').onclick="):source.index("$('resetBtn').onclick=")]
+    assert "rollAnnouncement=Number(game.last_roll)" in roll
+    assert "你骰到 ${rollAnnouncement} 點！" in roll
+    assert "await wait(1500)" in roll
+    assert roll.index("await wait(1500)") < roll.index("animateIndexTokenMove(current.id,from,landing)")
+    assert "$('lastRoll').textContent=String(rollAnnouncement)" in roll
 
 
 def test_event_modal_keeps_title_and_shows_only_movement_detail():
