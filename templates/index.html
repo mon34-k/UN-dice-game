@@ -1,10 +1,10 @@
-<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>重生之我在聯合國被壓榨｜V5.8 奇幻冒險版</title><link rel="stylesheet" href="/static/style.css"></head><body>
-<header class="hero"><div><p class="eyebrow">UNITED NATIONS · FANTASY QUEST · 2045</p><h1>重生之我在聯合國被壓榨</h1><p>永續未來，從你我做起！</p><button id="storyReplay" class="story-replay" type="button">📖 故事背景</button></div><div id="dice3d" aria-label="3D 骰子示意"></div></header>
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>重生之我在聯合國被壓榨｜V5.8</title><link rel="stylesheet" href="/static/style.css"></head><body>
+<header class="hero"><div><p class="eyebrow">UNITED NATIONS · GREEN DIVISION · 2045</p><h1>重生之我在聯合國被壓榨</h1><p>永續未來，從你我做起！</p><button id="storyReplay" class="story-replay" type="button">📖 故事背景</button></div><div id="dice3d" aria-label="3D 骰子示意"></div></header>
 <main>
 <section id="setup" class="panel setup"><div class="section-title"><span>01</span><h2>組建你的出差小隊</h2></div><p class="muted">2～3 位玩家，每人選擇不同角色。請自行決定玩家出場順序。</p><div class="setup-row"><label>玩家人數<select id="playerCount"><option value="2">2 人</option><option value="3">3 人</option></select></label></div><div id="playerInputs" class="player-inputs"></div><button id="createBtn" class="btn primary">確認玩家與順序</button><div id="setupError" class="error"></div></section>
 <section id="game" class="hidden">
 <div class="top-stats"><div class="stat"><small>剩餘時間</small><strong id="timer">30:00</strong></div><div class="stat"><small>目前回合</small><strong id="round">第 1 回合</strong></div><div class="stat"><small>目前玩家</small><strong id="currentPlayer">—</strong></div><div class="stat"><small>上次骰子</small><strong id="lastRoll">—</strong></div></div>
-<div class="layout"><section class="panel board-panel"><div class="section-title"><span>02</span><h2>奇幻永續冒險地圖</h2><small>起點 0 · 終點 35</small></div><div class="board-legend"><span>🟢 SDGs 事件</span><span>🟣 機會卡</span><span>🟠 命運卡</span><span>🧍 3D 玩家角色</span></div><div id="scene3d" class="scene3d" role="img" aria-label="3D 奇幻冒險棋盤、古堡與魔法場景"></div><p class="muted scene-caption">3D 棋盤、古堡、魔法水晶、傳送門、浮空島與角色模型均以程序化方式建立；延續 V5.0 的格位路徑、鏡頭跟隨與陰影品質。</p><details class="map-index"><summary>展開文字版格位索引</summary><div id="board" class="board"></div></details><p class="muted board-note">依照新版地圖蛇形路徑前進；機會卡位於 5、15、28 格，命運卡位於 10、19、30 格。事件及卡片移動不會連鎖觸發其他格子。</p></section>
+<div class="layout"><section class="panel board-panel"><div class="section-title"><span>02</span><h2>永續任務地圖</h2><small>起點 0 · 終點 35</small></div><div class="board-legend"><span>🟢 SDGs 事件</span><span>🟣 機會卡</span><span>🟠 命運卡</span><span>🧍 3D 玩家角色</span></div><div id="scene3d" class="scene3d" role="img" aria-label="3D 永續任務棋盤與玩家角色"></div><p class="muted scene-caption">3D 棋盤、環境建築與角色模型為程序化建模；V5.0 加入開場地圖展示、玩家正面／側面切鏡、移動跟隨、格位聚焦、日光陰影與結算畫面品質調整。</p><details class="map-index"><summary>展開文字版格位索引</summary><div id="board" class="board"></div></details><p class="muted board-note">依照新版地圖蛇形路徑前進；機會卡位於 5、15、28 格，命運卡位於 10、19、30 格。事件及卡片移動不會連鎖觸發其他格子。</p></section>
 <aside class="side"><section class="panel"><div class="section-title"><span>03</span><h2>玩家狀態</h2></div><div id="players" class="players"></div></section>
 <section class="panel action-panel"><div class="section-title"><span>04</span><h2>回合操作</h2></div><p id="turnPrompt">等待遊戲開始</p><div class="dice-display" id="diceDisplay">🎲</div><button id="rollBtn" class="btn primary block" disabled>擲骰子並執行回合</button><button id="resetBtn" class="btn secondary block">重新開始</button><p id="actionHint" class="muted">請先完成玩家設定。</p></section>
 <section class="panel"><div class="section-title"><span>05</span><h2>事件紀錄</h2></div><div id="logs" class="logs"></div></section></aside></div></section>
@@ -26,16 +26,17 @@
   <div class="ending-blackout"></div>
   <div id="moneyRain" class="money-rain" aria-hidden="true"></div>
   <div class="ending-confetti" id="endingConfetti" aria-hidden="true"></div>
-  <div class="ending-title" id="endingTitle">✦ 冒險任務完成 ✦</div>
+  <div class="ending-title" id="endingTitle">遊戲結束</div>
   <div class="ending-floor" aria-hidden="true"></div>
   <div class="ending-podium" id="endingPodium" aria-label="頒獎台">
     <div class="podium-place place-second"><div class="podium-person" id="podiumSecond"></div><strong>2</strong></div>
     <div class="podium-place place-first"><div class="podium-person" id="podiumFirst"></div><strong>1</strong></div>
     <div class="podium-place place-third"><div class="podium-person" id="podiumThird"></div><strong>3</strong></div>
   </div>
-  <div class="boss-entrance" id="bossEntrance" aria-hidden="true"><div class="boss-label">壓榨老闆</div><div class="boss-character" id="bossCharacter">🧙‍♂️</div><div class="money-gun" id="moneyGun" aria-label="噴鈔槍"><i></i><b>噴鈔槍</b></div></div>
+  <div class="boss-entrance" id="bossEntrance" aria-hidden="true"><div class="boss-character" id="bossCharacter">😎</div><div class="money-gun" id="moneyGun">💸</div></div>
   <div class="money-transfer" id="moneyTransfer" aria-hidden="true"></div>
-  <div class="ending-summary" id="endingSummary"><p class="eyebrow">✦ FANTASY QUEST COMPLETE ✦</p><h2 id="winnerText"></h2><div id="finalPlayers" class="final-players"></div></div>
-  <div class="ending-actions" id="endingActions"><button id="playAgain" class="btn primary">⚔ 重新開始冒險</button><button id="endGame" class="btn secondary">離開冒險</button></div>
+  <div class="salary-celebration" id="salaryCelebration" aria-hidden="true"><span class="salary-stamp">加薪通知</span><strong>薪資 UP <b>＋$$$</b></strong></div>
+  <div class="ending-summary" id="endingSummary"><p class="eyebrow">MISSION COMPLETE</p><h2 id="winnerText"></h2><div id="finalPlayers" class="final-players"></div></div>
+  <div class="ending-actions" id="endingActions"><button id="playAgain" class="btn primary">重新開始</button><button id="endGame" class="btn secondary">結束遊戲</button></div>
 </section>
 <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script><script src="/static/scene3d.js"></script><script src="/static/game.js"></script></body></html>

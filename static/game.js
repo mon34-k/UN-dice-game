@@ -44,22 +44,18 @@ $('rollBtn').onclick=async()=>{if(busy||!game)return;busy=true;$('rollBtn').disa
 $('resetBtn').onclick=reset;$('playAgain').onclick=reset;$('endGame').onclick=()=>{$('endScreen').classList.add('hidden');$('game').classList.add('hidden');$('setup').classList.remove('hidden');$('setupError').textContent='本局遊戲已結束，感謝遊玩！';};
 async function reset(){if(busy)return;clearTimeout(revealTimer);await api('/api/reset',{});game=null;pendingKey='';deferredEventMove=null;endShown=false;$('game').classList.add('hidden');$('endScreen').className='end-screen hidden';$('endScreen').querySelectorAll('.podium-person').forEach(el=>el.innerHTML='');$('endingActions').classList.remove('is-visible');$('endingSummary').classList.remove('is-visible');$('setup').classList.remove('hidden');$('setupError').textContent='';renderSetup();}
 const endingWait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
-function makePodiumPlayer(p,rank){
-  if(!p)return '<div class="podium-empty">—</div>';
-  const reward=rank===1?'<div class="winner-reward"><span>💰</span><b>加薪成功！</b><small>勇者獲得黃金獎賞</small></div>':'<div class="empty-pockets"><span class="pocket-icon">👖</span><b>口袋空空</b><small>零用錢已上繳</small></div>';
-  return `<div class="podium-avatar rank-${rank}"><span class="podium-role">${roleIcon(p.character)}</span><b>${esc(p.name)}</b>${reward}</div>`;
-}
+function makePodiumPlayer(p,rank){if(!p)return '<div class="podium-empty">—</div>';const reward=rank===1?'<span class="salary-badge">💰 加薪成功</span>':'<span class="empty-pocket"><span class="pocket-icon">👖</span><b>口袋空空</b></span>';return `<div class="podium-avatar rank-${rank}"><span class="podium-role">${roleIcon(p.character)}</span><b>${esc(p.name)}</b>${reward}</div>`;}
 async function showEnd(){
   if(endShown)return;endShown=true;
   const screen=$('endScreen');screen.classList.remove('hidden');screen.className='end-screen ending-start';
   $('endingActions').classList.remove('is-visible');$('endingSummary').classList.remove('is-visible');
-  $('endingTitle').textContent='✦ 冒險任務完成 ✦';$('endingConfetti').innerHTML=Array.from({length:70},(_,i)=>`<i style="--i:${i};--x:${(i*47)%100}%;--delay:${(i%13)*-.16}s;--h:${(i*31)%360}">${i%4?'✦':'🪙'}</i>`).join('');
+  $('endingTitle').textContent='遊戲結束';$('endingConfetti').innerHTML=Array.from({length:70},(_,i)=>`<i style="--i:${i};--x:${(i*47)%100}%;--delay:${(i%13)*-.16}s;--h:${(i*31)%360}">${i%3?'✦':'●'}</i>`).join('');
   const ranked=[...game.players].sort((a,b)=>{if(game.winner&&a.name===game.winner)return -1;if(game.winner&&b.name===game.winner)return 1;return b.position-a.position;});const winner=ranked[0];
-  $('winnerText').textContent=winner?`🏆 ${winner.name} 成功達成目標，獲得加薪！`:'本局平手，冒險仍值得紀念！';
+  $('winnerText').textContent=winner?`🏆 ${winner.name} 成功達成目標！老闆宣布加薪！`:'本局平手';
   $('podiumFirst').innerHTML=makePodiumPlayer(ranked[0],1);$('podiumSecond').innerHTML=makePodiumPlayer(ranked[1],2);$('podiumThird').innerHTML=makePodiumPlayer(ranked[2],3);
-  $('finalPlayers').innerHTML=ranked.map((p,i)=>`<div class="final-player rank-${i+1}"><b>${['🥇','🥈','🥉'][i]} ${esc(p.name)}</b><span>${esc(p.character)} · 第 ${p.position} 格</span><small>${i===0?'成功達成目標，獲得加薪與黃金獎賞！':'任務未達標，口袋裡的錢都交給第一名。'}</small></div>`).join('');
-  $('moneyRain').innerHTML=Array.from({length:58},(_,i)=>`<span style="--i:${i};--x:${(i*37)%100}%;--delay:${(i%11)*-.43}s">💵</span>`).join('');
-  $('moneyTransfer').innerHTML=ranked.slice(1).map((p,i)=>Array.from({length:5},(_,j)=>`<span class="transfer-bill transfer-${i+2}" style="--bill:${j}">💵</span>`).join('')).join('');
+  $('finalPlayers').innerHTML=ranked.map((p,i)=>`<div class="final-player rank-${i+1}"><b>${['🥇','🥈','🥉'][i]} ${esc(p.name)}</b><span>${esc(p.character)} · 第 ${p.position} 格</span><small>${i===0?'成功達成目標，獲得加薪！':'任務未達標，請上繳剩餘零用錢。'}</small></div>`).join('');
+  $('moneyRain').innerHTML=Array.from({length:76},(_,i)=>`<span class="rain-bill" style="--i:${i};--x:${(i*37)%100}%;--delay:${(i%11)*-.43}s;--drift:${((i*19)%120)-60}px">💵</span>`).join('');
+  $('moneyTransfer').innerHTML=ranked.slice(1).map((p,i)=>Array.from({length:7},(_,j)=>`<span class="transfer-bill transfer-${i+2}" style="--bill:${j}" aria-label="${esc(p.name)}交出鈔票">💵</span>`).join('')).join('');
   if(window.SDGScene3D?.playEndCamera)await window.SDGScene3D.playEndCamera();
   await endingWait(500);screen.classList.add('show-confetti');
   await endingWait(950);screen.classList.add('podium-rising');

@@ -94,83 +94,26 @@
   }
   function addWindTurbine(parent,x,z,size=1){const g=new THREE.Group();g.position.set(x,0,z);parent.add(g);cylinder(g,.055*size,.09*size,1.65*size,mat(0xe8eee9),0,.82*size,0);sphere(g,.13*size,mat(0x5c8791),0,1.7*size,0);for(let i=0;i<3;i++){const blade=box(g,.09*size,.92*size,.045*size,mat(0xf5f6e9),0,2.18*size,0);blade.position.y=1.7*size+.53*size;blade.rotation.z=i*Math.PI*2/3;}}
   function addSolarArray(parent,x,z){const g=new THREE.Group();g.position.set(x,.18,z);parent.add(g);for(let i=0;i<3;i++){const leg=box(g,.08,.42,.08,mat(0x778d80),-.72+i*.72,.21,0);leg.rotation.x=-.12;}const panel=box(g,2.25,.08,1.05,mat(0x245a80,.35,.3),0,.48,0);panel.rotation.x=-.18;for(let i=0;i<4;i++)box(g,.025,.012,1.0,mat(0x9bcde1),-.85+i*.56,.53,0);}
-
-  // V5.8 fantasy-adventure environment props.
-  function addFantasyCastle(parent,x,z,scale=1){
-    const g=new THREE.Group();g.position.set(x,0,z);g.scale.setScalar(scale);parent.add(g);
-    const stone=mat(0x9b9ab5,.82,.08),lightStone=mat(0xc8c0d5,.78,.08),roof=mat(0x514b83,.5,.18),gold=mat(0xe7c46b,.34,.55),windowMat=mat(0x8ce8ff,.25,.18);
-    box(g,3.6,2.05,1.15,stone,0,1.03,0);
-    box(g,3.85,.22,1.32,lightStone,0,2.12,0);
-    for(const side of [-1,1]){
-      cylinder(g,.55,.62,3.35,lightStone,side*1.42,2.55,0,8);
-      const cap=new THREE.Mesh(new THREE.ConeGeometry(.72,1.35,8),roof);cap.position.set(side*1.42,4.88,0);cap.castShadow=true;g.add(cap);
-      sphere(g,.11,gold,side*1.42,5.58,0);
-      box(g,.16,.66,.07,windowMat,side*1.42,2.65,.59);
-      box(g,.13,.58,.07,windowMat,side*1.42,3.65,.59);
-    }
-    const keep=cylinder(g,.72,.82,4.35,stone,0,2.25,-.08,8);
-    const keepRoof=new THREE.Mesh(new THREE.ConeGeometry(.96,1.65,8),roof);keepRoof.position.set(0,5.25,-.08);keepRoof.castShadow=true;g.add(keepRoof);
-    sphere(g,.12,gold,0,6.08,-.08);
-    box(g,.62,1.18,.08,mat(0x44345d,.7,.1),0,.62,.62);
-    box(g,.22,.9,.08,gold,0,.68,.68);
-    // tiny pennants on both towers
-    for(const side of [-1,1]){cylinder(g,.025,.025,.95,gold,side*1.42,5.55,.02,8);const flag=box(g,.48,.28,.045,mat(side<0?0x9d5a91:0x3d91a6),side*1.66,5.72,.02);flag.rotation.z=-.08;}
-    return g;
-  }
-  function addEnchantedTree(parent,x,z,size=1){
-    const g=new THREE.Group();g.position.set(x,0,z);g.scale.setScalar(size);parent.add(g);
-    const bark=mat(0x65452f,.92,.02),leafA=mat(0x287c69,.75,.02),leafB=mat(0x4ca77c,.7,.03),leafC=mat(0x8bcb8c,.62,.04),glow=mat(0xffd778,.25,.28);
-    cylinder(g,.17,.26,1.65,bark,0,.82,0,9);
-    const branches=[[-.42,1.48,.04],[.42,1.62,.02],[-.22,1.95,0],[.25,2.02,0],[0,2.25,0]];
-    branches.forEach(([x1,y1,z1],i)=>{const b=cylinder(g,.055,.10,.78,bark,x1*.48,y1,z1,7);b.rotation.z=x1*.8; sphere(g,.48,i%2?leafB:leafA,x1,y1+.48,z1,1.0,1.12,.9);});
-    sphere(g,.58,leafA,0,2.45,0,1.1,1.1,1.0);sphere(g,.34,leafC,-.25,2.68,.12,1,.9,.9);sphere(g,.30,leafB,.30,2.72,-.06,1,.9,.9);
-    for(let i=0;i<4;i++){const a=i*Math.PI/2;sphere(g,.07,glow,Math.cos(a)*.48,2.38,Math.sin(a)*.43);}
-    return g;
-  }
-  function addMagicCrystal(parent,x,y,z,size=1,color=0x79d9ef){
-    const g=new THREE.Group();g.position.set(x,y,z);g.scale.setScalar(size);parent.add(g);
-    const crystalMat=mat(color,.2,.32);crystalMat.emissive=new THREE.Color(color);crystalMat.emissiveIntensity=.32;
-    const crystal=new THREE.Mesh(new THREE.OctahedronGeometry(.55,0),crystalMat);crystal.scale.set(.72,1.8,.72);crystal.rotation.y=.35;crystal.castShadow=true;g.add(crystal);
-    const base=cylinder(g,.34,.42,.22,mat(0x78649b,.4,.28),0,-.48,0,8);
-    const ring=new THREE.Mesh(new THREE.TorusGeometry(.47,.035,8,32),mat(0xf3d27b,.28,.55));ring.rotation.x=Math.PI/2;ring.position.y=-.34;g.add(ring);
-    return g;
-  }
-  function addMagicPortal(parent,x,z){
-    const g=new THREE.Group();g.position.set(x,0,z);parent.add(g);
-    const stone=mat(0x756b9c,.7,.16),gold=mat(0xf0d17a,.25,.62),portalMat=new THREE.MeshBasicMaterial({color:0x6bd9ed,transparent:true,opacity:.28,side:THREE.DoubleSide});
-    cylinder(g,.18,.24,3.0,stone,-1.05,1.5,0,8);cylinder(g,.18,.24,3.0,stone,1.05,1.5,0,8);
-    const arch=new THREE.Mesh(new THREE.TorusGeometry(1.05,.19,12,48,Math.PI),gold);arch.position.y=2.95;arch.rotation.z=Math.PI;g.add(arch);
-    const glow=new THREE.Mesh(new THREE.CircleGeometry(.94,40),portalMat);glow.position.set(0,1.55,-.03);g.add(glow);
-    for(const side of [-1,1])sphere(g,.13,gold,side*1.05,3.12,0);
-    return g;
-  }
-  function addFloatingIsland(parent,x,y,z,size=1){
-    const g=new THREE.Group();g.position.set(x,y,z);g.scale.setScalar(size);parent.add(g);
-    const top=new THREE.Mesh(new THREE.DodecahedronGeometry(1.25,0),mat(0x648f62,.9,.02));top.scale.set(1.35,.42,1.05);top.position.y=.05;top.castShadow=true;g.add(top);
-    const rock=new THREE.Mesh(new THREE.ConeGeometry(.82,1.55,7),mat(0x75627e,.92,.04));rock.position.y=-.83;rock.rotation.y=.2;rock.castShadow=true;g.add(rock);
-    addMagicCrystal(g,0,.52,0,.58,0x9c8cff);
-    return g;
-  }
-
   let tileMap;
-  function createBoard(){boardGroup=new THREE.Group();root.add(boardGroup);box(boardGroup,15.2,.24,10.1,mat(0x527c57),0,-.22,0);box(boardGroup,11.8,.08,8.25,mat(0x9b805d),0,-.055,0);const tileMaterials={event:mat(0xd8e8c8),opportunity:mat(0xe4d0fa),destiny:mat(0xf8dfaa),start:mat(0xffdc83),finish:mat(0xffd36e)};const tileEdges={event:mat(0x477b55,.48,.22),opportunity:mat(0x8a69b5,.42,.32),destiny:mat(0xb78343,.42,.3),start:mat(0xb98539,.38,.38),finish:mat(0xb98539,.38,.38)};tileMap={};
+  function createBoard(){boardGroup=new THREE.Group();root.add(boardGroup);box(boardGroup,15.2,.24,10.1,mat(0x8bc96b),0,-.22,0);box(boardGroup,11.8,.08,8.25,mat(0xead9b7),0,-.055,0);const tileMaterials={event:mat(0xd8efc8),opportunity:mat(0xe9c9f2),destiny:mat(0xffd5a1),start:mat(0xffd46f),finish:mat(0xffc24c)};const tileEdges={event:mat(0x5e9d59),opportunity:mat(0xa86dc1),destiny:mat(0xe38b3c),start:mat(0xb98124),finish:mat(0xb98124)};tileMap={};
     function addTile(pos,x,z,type,title){const tile=new THREE.Group();tile.position.set(x,0,z);boardGroup.add(tile);tileMap[pos]=tile;box(tile,1.92,.22,1.02,tileMaterials[type],0,.12,0);box(tile,1.96,.055,1.06,tileEdges[type],0,.255,0);box(tile,1.82,.035,.91,tileMaterials[type],0,.29,0);const number=labelSprite(pos===35?'終點':pos===0?'起點':String(pos),type==='opportunity'?'#8b56a7':type==='destiny'?'#bd702b':'#28633f','#fff',.68);number.position.set(-.66,.42,-.30);tile.add(number);const name=labelSprite(title,'#fff','#24452f',.43);name.position.set(.12,.42,.20);tile.add(name);}
     for(let p=1;p<=34;p++){const row=Math.floor((p-1)/5),ci=(p-1)%5,col=row%2===0?ci:4-ci,x=(col-2)*2.02,z=(3-row)*1.12,type=opportunity.has(p)?'opportunity':destiny.has(p)?'destiny':'event';addTile(p,x,z,type,opportunity.has(p)?'機會卡':destiny.has(p)?'命運卡':(eventNames[p]||'SDGs 任務'));}
     addTile(0,-6.15,3.36,'start','出差起點');addTile(35,4.04,-3.36,'finish','任務終點');
-    // Enchanted forest, ancient castle and magical landmarks frame the board.
-    [[-6.2,-3.9,.88],[-5.8,3.9,.82],[5.8,3.9,.92],[6.1,-3.9,.86],[-3.9,4.15,.74],[3.9,4.15,.78],[-8.0,1.9,.98],[8.0,1.9,.98]].forEach(([x,z,size])=>addEnchantedTree(boardGroup,x,z,size));
+    // Mechanical iron trees replace the ordinary trees around the board.
+    [[-6.2,-3.9,.82],[-5.8,3.9,.78],[5.8,3.9,.88],[6.1,-3.9,.82],[-3.9,4.15,.72],[3.9,4.15,.76],[-8.0,1.9,.95],[8.0,1.9,.95]].forEach(([x,z,size])=>addMetalTree(boardGroup,x,z,size));
     [[-4.7,-4.2],[4.6,-4.2],[-6.4,1.8],[6.4,1.7]].forEach(([x,z])=>addBush(boardGroup,x,z));
-    addFantasyCastle(boardGroup,-6.15,-7.15,1.05);
-    addMagicPortal(boardGroup,5.6,-6.1);
-    addFloatingIsland(boardGroup,7.2,4.5,-5.1,.95);
-    addFloatingIsland(boardGroup,-8.0,4.0,-2.9,.72);
-    [[-7.0,-1.7,1.0,0x7ed7e8],[-5.0,1.2,.72,0xb49aff],[6.8,-1.5,.9,0x8de5c0],[7.6,2.6,.68,0xffcf75],[0.0,-5.3,.72,0x8ddcf4]].forEach(([x,z,size,color])=>addMagicCrystal(boardGroup,x,.55,z,size,color));
-    // A small treasure pavilion marks the far side of the quest map.
-    const shrine=new THREE.Group();shrine.position.set(5.65,.05,4.35);boardGroup.add(shrine);
-    box(shrine,1.55,.42,1.2,mat(0x806346,.8,.08),0,.22,0);box(shrine,1.72,.16,1.34,mat(0xe0bd70,.35,.48),0,.52,0);
-    const shrineRoof=new THREE.Mesh(new THREE.ConeGeometry(1.08,.85,4),mat(0x765a91,.55,.18));shrineRoof.position.y=1.0;shrineRoof.rotation.y=Math.PI/4;shrine.add(shrineRoof);
-    sphere(shrine,.18,mat(0xffd978,.2,.25),0,.78,.2);
-    addMagicCrystal(boardGroup,-7.25,.4,4.55,.9,0x9bd8ff);}
+    // Futuristic skyline behind the far edge and on both sides of the playfield.
+    addSkyscraper(boardGroup,-8.65,-7.0,6.8,1.75,0x79b7d0,0);
+    addSkyscraper(boardGroup,-6.25,-7.75,4.9,1.45,0x9acbd5,1);
+    addSkyscraper(boardGroup,-3.85,-7.25,5.8,1.55,0x6e9fb9,2);
+    addSkyscraper(boardGroup,3.9,-7.65,5.2,1.55,0x8fc6d1,3);
+    addSkyscraper(boardGroup,6.35,-7.15,7.1,1.8,0x729ebd,4);
+    addSkyscraper(boardGroup,8.65,-5.8,5.6,1.55,0x9bcbd5,5);
+    addSkyscraper(boardGroup,-8.8,5.1,4.2,1.45,0x82b4c7,6);
+    addUNBuilding(boardGroup);addWindTurbine(boardGroup,6.7,-4.15,.82);addWindTurbine(boardGroup,-7.0,-4.35,.68);addSolarArray(boardGroup,6.3,2.85);
+    // A hovering alien craft adds a playful sci-fi landmark above the skyline.
+    const ufo=addAlienShip(boardGroup,4.9,6.25,-5.4,.88);ufo.rotation.y=-.28;
+    sphere(boardGroup,.58,mat(0x4e9fce,.45),5.72,1.05,4.35,1,1,.28);sphere(boardGroup,.59,mat(0x6ab75e),5.72,1.05,4.32,.56,.95,.18);}
   function createCharacter(player){const s=roleStyle[player.character]||roleStyle['研究員'],g=new THREE.Group(),main=mat(s.main),accent=mat(s.accent),dark=mat(s.dark),skin=mat(0xf0c49c),shoe=mat(0x34383b),white=mat(0xf6f6ec),metal=mat(0x9daeb4,.35,.55);
     const legL=new THREE.Group(),legR=new THREE.Group();legL.position.set(-.16,.66,0);legR.position.set(.16,.66,0);g.add(legL,legR);box(legL,.20,.48,.22,dark,0,-.20,0);box(legL,.25,.20,.34,shoe,0,-.47,0);box(legR,.20,.48,.22,dark,0,-.20,0);box(legR,.25,.20,.34,shoe,0,-.47,0);
     box(g,.68,.72,.38,main,0,1.02,0);box(g,.70,.13,.40,accent,0,.77,.01);box(g,.18,.36,.04,accent,-.20,1.03,.205);
@@ -227,7 +170,7 @@
   function createBossFoot(){bossFoot=new THREE.Group();const leg=box(bossFoot,.48,1.5,.48,mat(0x292b2b),0,.75,0);const shoe=box(bossFoot,.82,.34,1.2,mat(0x242629),0,.18,.34);shoe.position.z=.5;sphere(bossFoot,.12,mat(0x4a4a4a),.32,.2,.55);bossFoot.position.set(9,-1.4,0);root.add(bossFoot);}
   async function playKick(playerId,from,to){const actor=actors.get(String(playerId));if(!actor||!bossFoot)return animatePlayerMove(playerId,from,to,650);const start=actor.position.clone();bossFoot.position.set(9,-1.4,start.z);await tween(620,t=>{bossFoot.position.x=9-7.2*Math.sin(Math.PI*t);bossFoot.position.y=-1.4+Math.sin(Math.PI*t)*1.8;});bossFoot.position.set(9,-1.4,0);actor.rotation.z=0;return animatePlayerMove(playerId,from,to,Math.max(280,Math.abs(to-from)*280));}
   function resize(){if(!renderer||!camera)return;const host=document.getElementById('scene3d');if(!host)return;const w=Math.max(320,host.clientWidth),h=Math.max(300,Math.min(590,w*.59));renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();draw();}
-  function init(){const host=document.getElementById('scene3d');if(!host||initialized)return;if(!window.THREE){host.innerHTML='<div class="scene3d-fallback">無法載入 Three.js。請確認網路連線後重新整理；下方文字版格位索引仍可使用。</div>';return;}initialized=true;cameraTarget=new THREE.Vector3(0,.35,0);scene=new THREE.Scene();scene.background=new THREE.Color(0x9bb5df);scene.fog=new THREE.Fog(0x9bb5df,26,54);camera=new THREE.PerspectiveCamera(39,1,.1,100);camera.position.set(12.8,13.5,17.8);camera.lookAt(0,.35,0);try{renderer=new THREE.WebGLRenderer({antialias:true,alpha:false});}catch(err){initialized=false;host.innerHTML='<div class="scene3d-fallback">目前瀏覽器環境無法啟用 WebGL 3D 顯示。請使用支援硬體加速的 Chrome；下方文字版格位索引仍可使用。</div>';return;}renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.75));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;host.appendChild(renderer.domElement);root=new THREE.Group();scene.add(root);scene.add(new THREE.HemisphereLight(0xe7e2ff,0x47604d,2.25));sunLight=new THREE.DirectionalLight(0xffe1aa,2.65);sunLight.position.set(-7,15,8);sunLight.castShadow=true;sunLight.shadow.mapSize.set(1536,1536);sunLight.shadow.camera.left=-13;sunLight.shadow.camera.right=13;sunLight.shadow.camera.top=13;sunLight.shadow.camera.bottom=-13;sunLight.shadow.bias=-0.00025;scene.add(sunLight);scene.add(new THREE.AmbientLight(0xffffff,.28));const ground=new THREE.Mesh(new THREE.PlaneGeometry(200,200),mat(0x527c62));ground.rotation.x=-Math.PI/2;ground.position.y=-.38;ground.receiveShadow=true;scene.add(ground);createBoard();playersGroup=new THREE.Group();root.add(playersGroup);createDice();createBossFoot();resize();if(window.ResizeObserver){new ResizeObserver(resize).observe(host);}else window.addEventListener('resize',resize);draw();}
+  function init(){const host=document.getElementById('scene3d');if(!host||initialized)return;if(!window.THREE){host.innerHTML='<div class="scene3d-fallback">無法載入 Three.js。請確認網路連線後重新整理；下方文字版格位索引仍可使用。</div>';return;}initialized=true;cameraTarget=new THREE.Vector3(0,.35,0);scene=new THREE.Scene();scene.background=new THREE.Color(0xbfe8f8);const campusTexture=new THREE.TextureLoader().load('/static/future-un-campus.png',()=>draw(),undefined,()=>{scene.background=new THREE.Color(0xbfe8f8);draw();});campusTexture.colorSpace=THREE.SRGBColorSpace;scene.background=campusTexture;scene.fog=new THREE.Fog(0xbfe8f8,24,48);camera=new THREE.PerspectiveCamera(39,1,.1,100);camera.position.set(12.8,13.5,17.8);camera.lookAt(0,.35,0);try{renderer=new THREE.WebGLRenderer({antialias:true,alpha:false});}catch(err){initialized=false;host.innerHTML='<div class="scene3d-fallback">目前瀏覽器環境無法啟用 WebGL 3D 顯示。請使用支援硬體加速的 Chrome；下方文字版格位索引仍可使用。</div>';return;}renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.75));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;host.appendChild(renderer.domElement);root=new THREE.Group();scene.add(root);scene.add(new THREE.HemisphereLight(0xe9f8ff,0x66834d,2.1));sunLight=new THREE.DirectionalLight(0xfff4d7,2.8);sunLight.position.set(-7,15,8);sunLight.castShadow=true;sunLight.shadow.mapSize.set(1536,1536);sunLight.shadow.camera.left=-13;sunLight.shadow.camera.right=13;sunLight.shadow.camera.top=13;sunLight.shadow.camera.bottom=-13;sunLight.shadow.bias=-0.00025;scene.add(sunLight);scene.add(new THREE.AmbientLight(0xffffff,.28));const ground=new THREE.Mesh(new THREE.PlaneGeometry(200,200),mat(0x9ed37b));ground.rotation.x=-Math.PI/2;ground.position.y=-.38;ground.receiveShadow=true;scene.add(ground);createBoard();playersGroup=new THREE.Group();root.add(playersGroup);createDice();createBossFoot();resize();if(window.ResizeObserver){new ResizeObserver(resize).observe(host);}else window.addEventListener('resize',resize);draw();}
   window.SDGScene3D={init,updatePlayers,resize,animatePlayerMove,rollDice,playKick,focusPlayer,overviewCamera,playIntro,playEndCamera,markTile,clearTileMarker};
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();

@@ -21,10 +21,11 @@ def test_story_can_be_reopened_and_dismissed():
     assert "e.key==='Escape'" in js
 
 
-def test_v58_fantasy_adventure_environment_replaces_future_campus():
+def test_sustainable_un_campus_background_is_wired():
+    image = ROOT / "static" / "future-un-campus.png"
     scene = (ROOT / "static" / "scene3d.js").read_text(encoding="utf-8")
-    assert "addFantasyCastle(boardGroup" in scene
-    assert "addMagicPortal(boardGroup" in scene
-    assert "addFloatingIsland(boardGroup" in scene
-    assert "addEnchantedTree(boardGroup" in scene
-    assert "addMagicCrystal(boardGroup" in scene
+    assert image.exists() and image.stat().st_size > 100_000
+    assert "future-un-campus.png" in scene
+    assert "addWindTurbine" in scene
+    assert "addSolarArray" in scene
+    assert "addUNBuilding" in scene
