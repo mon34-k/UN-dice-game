@@ -11,7 +11,7 @@
 .character-portrait small{font-size:10px;font-weight:900;color:#244c37}
 .portrait-name{position:absolute;top:-9px;left:50%;transform:translateX(-50%);max-width:92px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:#173f2e;color:white;border-radius:7px;padding:2px 6px;font-size:10px;font-weight:900;box-shadow:0 2px 5px #0002}
 .player-card{min-height:96px}
-.tokens{align-items:flex-end;gap:5px;flex-wrap:wrap;padding-top:4px;overflow:visible}
+.tokens{display:flex;align-items:flex-end;justify-content:flex-start;gap:7px;flex-wrap:nowrap;padding-top:4px;overflow:visible;min-height:34px}
 .board-token{display:inline-flex;flex-direction:column;align-items:center;justify-content:flex-end;min-width:30px;position:relative;line-height:1}
 .board-token b{font-size:8px;line-height:1.2;max-width:58px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;border-radius:5px;padding:2px 4px;background:#173f2e;color:#fff;margin-bottom:2px;box-shadow:0 1px 3px #0002}
 .board-token i{font-style:normal;font-size:21px;line-height:1.1;filter:drop-shadow(0 2px 1px #0002)}
@@ -107,3 +107,86 @@
 .board-token{transition:transform .18s ease,filter .18s ease}.board-token.token-step{animation:token-step .26s ease both;filter:drop-shadow(0 0 7px #ffd76b);transform:translateY(-3px) scale(1.08)}
 @keyframes token-step{0%{opacity:.55;transform:translateY(5px) scale(.92)}65%{opacity:1;transform:translateY(-4px) scale(1.1)}100%{transform:translateY(0) scale(1)}}
 .modal-event-reveal .modal-card{min-height:340px}.modal-event-reveal #modalMessage{max-width:680px;min-height:54px;margin:18px auto 22px;padding:12px 18px;border-radius:14px;background:#fff4df;border:1px solid #f0c27e;color:#76502a;font-size:clamp(15px,1.8vw,20px);font-weight:750;line-height:1.55}
+
+/* V5.5 story introduction */
+.story-replay{margin-top:12px;border:1px solid #ffffff80;background:#ffffff1c;color:#fff;border-radius:999px;padding:8px 14px;font:700 13px inherit;cursor:pointer;backdrop-filter:blur(5px)}
+.story-replay:hover{background:#ffffff32}
+.story-intro{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:22px;background:linear-gradient(135deg,#06251ddd,#0b382bdc);backdrop-filter:blur(8px)}
+.story-intro.is-closed{display:none}
+.story-card{position:relative;width:min(760px,100%);max-height:min(90vh,900px);overflow:auto;padding:34px clamp(22px,5vw,54px) 30px;border:1px solid #d9edcf;border-radius:28px;background:linear-gradient(145deg,#fffdf3 0%,#eef8e8 55%,#d9efcf 100%);box-shadow:0 28px 90px #00170f88;color:#234333}
+.story-close{position:absolute;right:16px;top:14px;width:40px;height:40px;border:0;border-radius:50%;background:#e4efdc;color:#28543a;font-size:29px;line-height:1;cursor:pointer}
+.story-emblem{width:76px;height:76px;margin:8px auto 12px;display:grid;place-items:center;border-radius:24px;background:linear-gradient(145deg,#d7f0cb,#fff1c6);font-size:43px;box-shadow:0 8px 24px #3e79431c}
+.story-card>.eyebrow{text-align:center;color:#56815c}
+.story-card h2{text-align:center;font-size:clamp(23px,4vw,32px);margin:8px 0 22px;color:#174b35}
+.story-card>p:not(.eyebrow){font-size:16px;line-height:1.95;margin:0 0 13px;color:#365541;text-align:justify}
+.story-footer{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:24px;padding-top:18px;border-top:1px solid #cfe1c7;color:#347345;font-weight:800}
+@media(max-width:600px){.story-card{padding:30px 20px 22px}.story-card>p:not(.eyebrow){font-size:14px;line-height:1.85}.story-footer{align-items:stretch}.story-footer .btn{width:100%}}
+/* V5.5 environmental map backdrop */
+.scene3d{background:linear-gradient(180deg,#a9d8ef,#d9edc8 60%,#a6cf7e);border:1px solid #c8dfbd;border-radius:16px;overflow:hidden}
+
+/* V5.6 — scripted finale: blackout, rising podium, winners, boss money cannon and final choices */
+.end-screen{background:#020403;color:#fff;display:block;padding:0;overflow:hidden;isolation:isolate}
+.end-screen .ending-blackout{position:absolute;inset:0;background:#000;z-index:0;opacity:1;transition:background 1s ease}
+.ending-title{position:absolute;z-index:5;top:9%;left:0;width:100%;font-size:clamp(32px,6vw,68px);font-weight:1000;letter-spacing:.16em;text-shadow:0 0 22px #fff8;opacity:0;transform:scale(.8);transition:opacity .65s ease,transform .65s ease}
+.end-screen.show-confetti .ending-title{opacity:1;transform:scale(1)}
+.ending-confetti{position:absolute;inset:0;overflow:hidden;z-index:4;pointer-events:none;opacity:0}
+.ending-confetti i{position:absolute;left:var(--x);top:-12%;font-style:normal;font-size:clamp(12px,2vw,24px);color:hsl(var(--h),95%,68%);filter:drop-shadow(0 0 5px #fff8);opacity:0}
+.end-screen.show-confetti .ending-confetti{opacity:1}
+.end-screen.show-confetti .ending-confetti i{animation:final-confetti-fall calc(2.5s + (var(--i) % 7)*.35s) cubic-bezier(.2,.65,.3,1) var(--delay) infinite}
+@keyframes final-confetti-fall{0%{transform:translate3d(0,-5vh,0) rotate(0);opacity:0}12%{opacity:1}100%{transform:translate3d(70px,115vh,0) rotate(680deg);opacity:.8}}
+.ending-floor{position:absolute;left:-10%;right:-10%;bottom:12%;height:3px;background:linear-gradient(90deg,transparent,#a9b4bd,#fff,#a9b4bd,transparent);box-shadow:0 0 35px 10px #ffffff18;opacity:0;transition:opacity .6s}
+.end-screen.podium-rising .ending-floor{opacity:1}
+.ending-podium{position:absolute;left:50%;bottom:12%;width:min(720px,92vw);height:310px;display:flex;align-items:flex-end;justify-content:center;gap:12px;transform:translate(-50%,125%);opacity:0;z-index:3;transition:transform 1.15s cubic-bezier(.18,.78,.25,1),opacity .4s}
+.end-screen.podium-rising .ending-podium{transform:translate(-50%,0);opacity:1}
+.podium-place{position:relative;width:29%;display:flex;justify-content:center;align-items:flex-end;border-radius:14px 14px 0 0;border:2px solid #ffffff75;box-shadow:inset 9px 0 14px #ffffff20, inset -9px 0 14px #0003,0 0 28px #e7c66b25;transform:translateY(35px)}
+.podium-place:after{content:"";position:absolute;left:0;right:0;bottom:-18px;height:18px;transform:skewX(-35deg);transform-origin:top;background:#735124;filter:brightness(.8)}
+.place-second{height:160px;background:linear-gradient(100deg,#77838b,#d7e0e5 35%,#7b8992)}
+.place-first{height:218px;background:linear-gradient(100deg,#9a6b13,#ffe69a 35%,#c28b24);z-index:2}
+.place-third{height:125px;background:linear-gradient(100deg,#87502c,#e4a46f 35%,#8c552d)}
+.podium-place>strong{position:absolute;bottom:16px;color:#fff;font-size:clamp(30px,5vw,58px);text-shadow:0 3px 6px #0008}
+.podium-person{position:absolute;bottom:100%;width:100%;height:160px;display:flex;align-items:flex-end;justify-content:center;opacity:0;transform:translateY(50px) scale(.7);transition:opacity .7s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
+.podium-avatar{display:flex;flex-direction:column;align-items:center;gap:5px;max-width:100%;text-shadow:0 2px 8px #000b}
+.podium-role{font-size:clamp(44px,6vw,72px);line-height:1.05;filter:drop-shadow(0 5px 5px #0008)}
+.podium-avatar b{font-size:clamp(12px,1.6vw,17px);background:#071b13d9;border:1px solid #ffffff65;border-radius:99px;padding:5px 12px;white-space:nowrap}
+.podium-empty{font-size:34px;color:#ffffff70;padding-bottom:28px}
+.end-screen.players-on-podium .podium-person{opacity:1;transform:translateY(0) scale(1)}
+.boss-entrance{position:absolute;left:-25%;bottom:25%;top:auto;right:auto;z-index:7!important;display:flex;align-items:center;gap:4px;font-size:clamp(48px,7vw,88px);opacity:0;transform:translateX(0);animation:none}
+.boss-character{filter:drop-shadow(0 8px 7px #0009);transform-origin:bottom center}
+.money-gun{font-size:.56em;opacity:0;transform:rotate(-22deg) scale(.7)}
+.end-screen.boss-walking .boss-entrance{opacity:1;animation:boss-walk-to-winner 1.45s cubic-bezier(.2,.75,.25,1) forwards}
+@keyframes boss-walk-to-winner{0%{left:-25%;transform:translateX(0)}75%{left:43%;transform:translateX(0) translateY(-5px)}85%{transform:translateY(0)}100%{left:43%;transform:translateX(0)}}
+.end-screen.boss-walking .boss-character{animation:boss-steps .32s ease-in-out 4 alternate}
+@keyframes boss-steps{to{transform:translateY(-9px) rotate(4deg)}}
+.end-screen.boss-spraying .money-gun{opacity:1;animation:gun-recoil .16s ease-in-out infinite alternate}
+.end-screen.boss-spraying .boss-character{animation:boss-celebrate .35s ease-in-out infinite alternate}
+@keyframes gun-recoil{to{transform:rotate(-8deg) translate(8px,-5px) scale(1.08)}}
+@keyframes boss-celebrate{to{transform:translateY(-5px) rotate(-3deg)}}
+.money-rain{z-index:6;opacity:0;transition:opacity .3s}
+.end-screen.boss-spraying .money-rain{opacity:1}
+.money-rain span{animation-play-state:paused;top:-14%}
+.end-screen.boss-spraying .money-rain span{animation-play-state:running}
+.end-screen.boss-retreating .boss-entrance{left:34%;opacity:1;animation:boss-two-steps-back 1.15s ease-in-out forwards}
+.end-screen.boss-retreating .boss-character{animation:none;filter:grayscale(.9) drop-shadow(0 8px 7px #0009)}
+.end-screen.boss-retreating .money-gun{opacity:0}
+@keyframes boss-two-steps-back{0%{transform:translateX(0)}35%{transform:translateX(-22px)}70%{transform:translateX(-44px)}100%{transform:translateX(-44px)}}
+.money-transfer{position:absolute;inset:0;z-index:8;pointer-events:none}
+.transfer-bill{position:absolute;top:53%;font-size:clamp(28px,4vw,48px);opacity:0;filter:drop-shadow(0 4px 6px #0009)}
+.transfer-2{left:31%}.transfer-3{left:66%}
+.end-screen.players-paying .transfer-bill{animation:pay-winner 1.55s cubic-bezier(.2,.75,.2,1) forwards}
+@keyframes pay-winner{0%{opacity:0;transform:translate(0,55px) scale(.6) rotate(-25deg)}15%{opacity:1}75%{opacity:1;transform:translate( calc(50vw - 50%),-110px) scale(1.1) rotate(330deg)}100%{opacity:0;transform:translate( calc(50vw - 50%),-140px) scale(.4) rotate(500deg)}}
+.ending-summary{position:absolute;left:50%;bottom:3%;width:min(900px,94vw);transform:translate(-50%,35px);opacity:0;z-index:10;pointer-events:none;transition:opacity .7s,transform .7s}
+.ending-summary h2{margin:3px 0 8px;color:#ffe28a;font-size:clamp(19px,3vw,30px)}
+.ending-summary .final-players{margin:8px auto;gap:8px}
+.ending-summary .final-player{min-width:130px;padding:8px 12px;background:#ffffff12;backdrop-filter:blur(4px)}
+.end-screen.fade-to-final .ending-blackout{background:#000;opacity:1}
+.end-screen.fade-to-final .ending-podium,.end-screen.fade-to-final .ending-floor,.end-screen.fade-to-final .boss-entrance,.end-screen.fade-to-final .money-rain,.end-screen.fade-to-final .ending-confetti,.end-screen.fade-to-final .ending-title{opacity:0;transition:opacity .8s}
+.end-screen.final-ready .ending-summary{opacity:1;transform:translate(-50%,0)}
+.end-screen.final-ready .ending-actions{opacity:1;transform:translateY(0);pointer-events:auto}
+.ending-actions{position:absolute;z-index:12;left:0;right:0;bottom:5%;display:flex;justify-content:center;gap:12px;opacity:0;transform:translateY(25px);pointer-events:none;transition:opacity .6s,transform .6s}
+.ending-actions .btn{min-width:170px}
+@media(max-width:640px){.ending-podium{height:235px;bottom:16%;gap:5px}.place-second{height:125px}.place-first{height:170px}.place-third{height:100px}.podium-person{height:125px}.podium-role{font-size:42px}.boss-entrance{font-size:52px;bottom:28%}.end-screen.boss-walking .boss-entrance{animation:boss-walk-mobile 1.45s ease forwards}@keyframes boss-walk-mobile{0%{left:-25%}100%{left:35%}}.ending-summary{bottom:13%}.ending-summary .final-player{min-width:95px;padding:6px}.ending-summary .final-player small{display:none}.ending-actions{bottom:3%;gap:6px}.ending-actions .btn{min-width:130px;padding:10px 12px}}
+@media(prefers-reduced-motion:reduce){.ending-confetti i,.end-screen.boss-walking .boss-entrance,.end-screen.boss-walking .boss-character,.end-screen.boss-spraying .boss-character,.end-screen.boss-spraying .money-gun,.end-screen.boss-retreating .boss-entrance,.end-screen.players-paying .transfer-bill{animation-duration:.01ms!important;animation-iteration-count:1!important}}
+.end-screen.players-paying .place-second .podium-avatar,.end-screen.players-paying .place-third .podium-avatar{animation:player-hand-over .55s ease-in-out 2 alternate}
+@keyframes player-hand-over{to{transform:translateY(-8px) rotate(-4deg)}}
+.transfer-bill{animation-delay:calc(var(--bill,0)*.12s)}
+.transfer-3{animation-delay:calc(.25s + var(--bill,0)*.12s)}

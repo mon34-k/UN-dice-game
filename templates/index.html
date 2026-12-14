@@ -1,5 +1,5 @@
-<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>重生之我在聯合國被壓榨｜V5.1</title><link rel="stylesheet" href="/static/style.css"></head><body>
-<header class="hero"><div><p class="eyebrow">UNITED NATIONS · GREEN DIVISION · 2045</p><h1>重生之我在聯合國被壓榨</h1><p>永續未來，從你我做起！</p></div><div id="dice3d" aria-label="3D 骰子示意"></div></header>
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>重生之我在聯合國被壓榨｜V5.6</title><link rel="stylesheet" href="/static/style.css"></head><body>
+<header class="hero"><div><p class="eyebrow">UNITED NATIONS · GREEN DIVISION · 2045</p><h1>重生之我在聯合國被壓榨</h1><p>永續未來，從你我做起！</p><button id="storyReplay" class="story-replay" type="button">📖 故事背景</button></div><div id="dice3d" aria-label="3D 骰子示意"></div></header>
 <main>
 <section id="setup" class="panel setup"><div class="section-title"><span>01</span><h2>組建你的出差小隊</h2></div><p class="muted">2～3 位玩家，每人選擇不同角色。請自行決定玩家出場順序。</p><div class="setup-row"><label>玩家人數<select id="playerCount"><option value="2">2 人</option><option value="3">3 人</option></select></label></div><div id="playerInputs" class="player-inputs"></div><button id="createBtn" class="btn primary">確認玩家與順序</button><div id="setupError" class="error"></div></section>
 <section id="game" class="hidden">
@@ -9,6 +9,33 @@
 <section class="panel action-panel"><div class="section-title"><span>04</span><h2>回合操作</h2></div><p id="turnPrompt">等待遊戲開始</p><div class="dice-display" id="diceDisplay">🎲</div><button id="rollBtn" class="btn primary block" disabled>擲骰子並執行回合</button><button id="resetBtn" class="btn secondary block">重新開始</button><p id="actionHint" class="muted">請先完成玩家設定。</p></section>
 <section class="panel"><div class="section-title"><span>05</span><h2>事件紀錄</h2></div><div id="logs" class="logs"></div></section></aside></div></section>
 </main>
+<section id="storyIntro" class="story-intro" role="dialog" aria-modal="true" aria-labelledby="storyTitle">
+  <div class="story-card">
+    <button id="storyClose" class="story-close" type="button" aria-label="關閉故事介紹">×</button>
+    <p class="eyebrow">UNITED NATIONS · GREEN DIVISION · YEAR 2045</p>
+    <div class="story-emblem" aria-hidden="true">🌍</div>
+    <h2 id="storyTitle">任務開始前：公司的秘密</h2>
+    <p>今年是2045年，科技發達但自然逐漸枯竭的年代，為了拯救地球，各個國際組織紛紛成立綠色環保公司，聯合國也不例外。</p>
+    <p>而你們是位於聯合國旗下綠色分公司的三位員工，努力工作10年也跟公司其他人打成一片，卻沒有發現你們的老闆假借研究之名，騙取大筆聯合國總部的研究補助金。</p>
+    <p>現在，總部發現了帳本出入過大，震怒之下下令徹查，公司高層開始慌張並連夜召開會議，最後決定派遣你們到世界各地去行善出差，試圖利用這方式填補帳本上的虧空，也提升總部對公司的好感度。</p>
+    <div class="story-footer"><span>🌱 你的永續出差任務，即將開始。</span><button id="storyStart" class="btn primary" type="button">關閉介紹，開始遊戲</button></div>
+  </div>
+</section>
 <div id="modal" class="modal hidden"><div class="modal-card"><div class="modal-glow"></div><div class="modal-content"><div id="modalTag" class="tag">SDGs EVENT</div><h2 id="modalTitle"></h2><div id="cardFace" class="card-face hidden"><div class="card-face-mark">✦</div><strong id="cardFaceTitle"></strong><small id="cardFaceEffect"></small></div><p id="modalMessage"></p><div id="cardGrid" class="card-grid hidden"></div><button id="modalContinue" class="btn primary">繼續遊戲</button></div></div></div>
-<div id="endScreen" class="end-screen hidden"><div id="moneyRain" class="money-rain" aria-hidden="true"></div><div class="boss-entrance" aria-hidden="true"><span class="boss-face">🕴️</span><span class="money-gun">💸</span></div><div class="podium" aria-hidden="true"><span>🥈</span><span>🥇</span><span>🥉</span></div><div class="confetti">✦　✧　✦　✧　✦</div><p class="eyebrow">MISSION COMPLETE</p><h1>出差任務結算！</h1><h2 id="winnerText"></h2><div id="finalPlayers" class="final-players"></div><button id="playAgain" class="btn primary">重新開始</button><button id="endGame" class="btn secondary">結束遊戲</button></div>
+<section id="endScreen" class="end-screen hidden" aria-live="polite" aria-label="遊戲結束動畫">
+  <div class="ending-blackout"></div>
+  <div id="moneyRain" class="money-rain" aria-hidden="true"></div>
+  <div class="ending-confetti" id="endingConfetti" aria-hidden="true"></div>
+  <div class="ending-title" id="endingTitle">遊戲結束</div>
+  <div class="ending-floor" aria-hidden="true"></div>
+  <div class="ending-podium" id="endingPodium" aria-label="頒獎台">
+    <div class="podium-place place-second"><div class="podium-person" id="podiumSecond"></div><strong>2</strong></div>
+    <div class="podium-place place-first"><div class="podium-person" id="podiumFirst"></div><strong>1</strong></div>
+    <div class="podium-place place-third"><div class="podium-person" id="podiumThird"></div><strong>3</strong></div>
+  </div>
+  <div class="boss-entrance" id="bossEntrance" aria-hidden="true"><div class="boss-character" id="bossCharacter">😎</div><div class="money-gun" id="moneyGun">💸</div></div>
+  <div class="money-transfer" id="moneyTransfer" aria-hidden="true"></div>
+  <div class="ending-summary" id="endingSummary"><p class="eyebrow">MISSION COMPLETE</p><h2 id="winnerText"></h2><div id="finalPlayers" class="final-players"></div></div>
+  <div class="ending-actions" id="endingActions"><button id="playAgain" class="btn primary">重新開始</button><button id="endGame" class="btn secondary">結束遊戲</button></div>
+</section>
 <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script><script src="/static/scene3d.js"></script><script src="/static/game.js"></script></body></html>
