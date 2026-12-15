@@ -271,3 +271,21 @@
  .end-screen.final-ready .ending-actions{bottom:20px;gap:8px}
  .end-screen.final-ready .ending-actions .btn{min-width:0;flex:1;max-width:190px;min-height:52px;padding:10px}
 }
+
+/* V6.2 — move final player cards below the winner heading and separate salary FX. */
+.end-screen.final-ready .ending-summary .final-players{
+  margin-top:clamp(24px,5vh,42px);
+  transform:translateY(clamp(18px,4vh,34px));
+}
+/* During the raise celebration, keep the salary message below the player cards. */
+.salary-celebration{
+  top:auto;
+  bottom:6%;
+}
+@media(max-width:640px){
+  .end-screen.final-ready .ending-summary .final-players{
+    margin-top:clamp(14px,3vh,24px);
+    transform:translateY(clamp(10px,2.5vh,18px));
+  }
+  .salary-celebration{bottom:10%;}
+}
