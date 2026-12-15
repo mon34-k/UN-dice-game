@@ -289,3 +289,112 @@
   }
   .salary-celebration{bottom:10%;}
 }
+
+
+/* V6.3 — strict non-overlap layout for the final results screen.
+   Reserve independent vertical zones for heading, player cards and controls. */
+.end-screen.final-ready .ending-summary{
+  top:clamp(22px,4.5vh,54px) !important;
+  bottom:auto !important;
+  left:50% !important;
+  width:min(1120px,94vw) !important;
+  max-height:54vh !important;
+  height:auto !important;
+  overflow:visible !important;
+  display:flex !important;
+  flex-direction:column !important;
+  align-items:center !important;
+  justify-content:flex-start !important;
+  transform:translateX(-50%) !important;
+  z-index:15 !important;
+}
+.end-screen.final-ready .ending-summary .eyebrow{
+  margin:0 0 8px !important;
+  line-height:1.2 !important;
+}
+.end-screen.final-ready .ending-summary h2{
+  margin:0 0 clamp(16px,2.5vh,26px) !important;
+  line-height:1.25 !important;
+  max-width:100% !important;
+}
+.end-screen.final-ready .ending-summary .final-players{
+  width:100% !important;
+  margin:0 auto !important;
+  padding:0 4px !important;
+  transform:none !important;
+  display:flex !important;
+  flex-wrap:wrap !important;
+  justify-content:center !important;
+  align-items:stretch !important;
+  gap:clamp(8px,1.4vw,16px) !important;
+}
+.end-screen.final-ready .ending-summary .final-player{
+  flex:1 1 220px !important;
+  min-width:min(0px,100%) !important;
+  max-width:340px !important;
+  margin:0 !important;
+  box-sizing:border-box !important;
+}
+.end-screen.final-ready .ending-actions{
+  position:absolute !important;
+  left:0 !important;
+  right:0 !important;
+  top:auto !important;
+  bottom:clamp(20px,5vh,52px) !important;
+  width:100% !important;
+  min-height:64px !important;
+  padding:0 16px !important;
+  margin:0 !important;
+  display:flex !important;
+  flex-wrap:wrap !important;
+  justify-content:center !important;
+  align-items:center !important;
+  gap:clamp(8px,1.5vw,18px) !important;
+  transform:none !important;
+  z-index:30 !important;
+  box-sizing:border-box !important;
+}
+.end-screen.final-ready .ending-actions .btn{
+  flex:0 1 220px !important;
+  width:min(220px,42vw) !important;
+  min-width:0 !important;
+  min-height:56px !important;
+  margin:0 !important;
+  box-sizing:border-box !important;
+}
+/* Salary graphics belong to the animated celebration only, never behind final controls. */
+.end-screen.final-ready .salary-celebration{display:none !important;}
+.end-screen.final-ready .money-transfer{display:none !important;}
+@media(max-width:640px){
+  .end-screen.final-ready .ending-summary{
+    top:clamp(16px,3vh,28px) !important;
+    width:94vw !important;
+    max-height:60vh !important;
+  }
+  .end-screen.final-ready .ending-summary .final-players{gap:8px !important;}
+  .end-screen.final-ready .ending-summary .final-player{
+    flex:1 1 100% !important;
+    max-width:420px !important;
+    padding:9px 10px !important;
+  }
+  .end-screen.final-ready .ending-summary .final-player small{display:block !important;}
+  .end-screen.final-ready .ending-actions{
+    bottom:clamp(14px,3vh,24px) !important;
+    padding:0 12px !important;
+    gap:8px !important;
+  }
+  .end-screen.final-ready .ending-actions .btn{
+    flex:1 1 135px !important;
+    width:auto !important;
+    max-width:190px !important;
+    min-height:52px !important;
+    font-size:15px !important;
+  }
+}
+@media(max-height:620px){
+  .end-screen.final-ready .ending-summary{top:12px !important;max-height:62vh !important;}
+  .end-screen.final-ready .ending-summary h2{font-size:clamp(16px,2.2vw,24px) !important;margin-bottom:10px !important;}
+  .end-screen.final-ready .ending-summary .final-player{padding:7px 9px !important;}
+  .end-screen.final-ready .ending-actions{bottom:12px !important;}
+  .end-screen.final-ready .ending-actions .btn{min-height:46px !important;}
+}
