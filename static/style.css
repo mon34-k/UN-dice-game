@@ -215,3 +215,59 @@
 .dice-display.roll-result{font-size:clamp(22px,3vw,30px);font-weight:1000;color:#fff;background:linear-gradient(135deg,#1c6844,#39a568);border:3px solid #ffe08a;box-shadow:0 0 0 5px #f4d77a55,0 8px 22px #174e3840;animation:dice-result-pop .38s cubic-bezier(.2,.85,.25,1.25) both}
 @keyframes dice-result-pop{0%{transform:scale(.72);opacity:.35}100%{transform:scale(1);opacity:1}}
 #turnPrompt{font-weight:900}
+
+/* V6.0 — ending choreography and non-overlapping final layout */
+/* The ending screen is a separate full-screen scene; keep the podium clear of controls. */
+.end-screen.final-ready .ending-summary{
+  top:6%;bottom:auto;left:50%;width:min(1000px,94vw);max-height:38vh;
+  display:flex;flex-direction:column;align-items:center;justify-content:flex-start;
+  transform:translate(-50%,0);overflow:visible;z-index:15;
+}
+.end-screen.final-ready .ending-summary .eyebrow{margin:0 0 4px;font-size:clamp(10px,1.3vw,15px);letter-spacing:.22em}
+.end-screen.final-ready .ending-summary h2{margin:2px 0 10px;line-height:1.2;text-align:center;font-size:clamp(18px,2.7vw,30px)}
+.end-screen.final-ready .ending-summary .final-players{
+  width:100%;display:flex;justify-content:center;align-items:stretch;gap:12px;margin:0 auto;
+}
+.end-screen.final-ready .ending-summary .final-player{
+  flex:1 1 0;min-width:0;max-width:280px;padding:10px 14px;border-radius:14px;
+  display:flex;flex-direction:column;align-items:center;gap:5px;text-align:center;
+}
+.end-screen.final-ready .ending-summary .final-player b{font-size:clamp(13px,1.6vw,18px)}
+.end-screen.final-ready .ending-summary .final-player span{font-size:clamp(11px,1.25vw,14px)}
+.end-screen.final-ready .ending-summary .final-player small{font-size:clamp(10px,1.1vw,13px);line-height:1.35}
+.end-screen.final-ready .ending-actions{
+  position:absolute;left:0;right:0;bottom:max(24px,5vh);z-index:20;
+  display:flex;justify-content:center;align-items:center;gap:18px;padding:0 16px;
+}
+.end-screen.final-ready .ending-actions .btn{min-width:190px;min-height:58px;font-size:clamp(15px,1.6vw,19px)}
+/* Losing players leave their podium spots and approach the boss before paying. */
+.end-screen.players-approaching .place-second .podium-person{animation:loser-approach-left 1s ease-in-out forwards}
+.end-screen.players-approaching .place-third .podium-person{animation:loser-approach-right 1s ease-in-out forwards}
+@keyframes loser-approach-left{0%{transform:translate(0,0) scale(1)}100%{transform:translate(28px,38px) scale(.88)}}
+@keyframes loser-approach-right{0%{transform:translate(0,0) scale(1)}100%{transform:translate(-34px,38px) scale(.88)}}
+.end-screen.players-paying .place-second .podium-avatar,
+.end-screen.players-paying .place-third .podium-avatar{animation:hand-over-money .6s ease-in-out 2 alternate}
+@keyframes hand-over-money{to{transform:translateY(-10px) rotate(-7deg)}}
+/* Cash moves from the two losing players toward the boss, not toward the winner. */
+.end-screen.players-paying .transfer-2{left:31%;top:52%}
+.end-screen.players-paying .transfer-3{left:65%;top:52%}
+.end-screen.players-paying .transfer-bill.transfer-2,
+.end-screen.players-paying .transfer-bill.transfer-3{animation-name:cash-to-boss}
+@keyframes cash-to-boss{
+  0%{opacity:0;transform:translate(0,48px) scale(.55) rotate(-20deg)}
+  18%{opacity:1}
+  78%{opacity:1;transform:translate(-18vw,-105px) scale(1) rotate(300deg)}
+  100%{opacity:0;transform:translate(-20vw,-125px) scale(.5) rotate(420deg)}
+}
+.end-screen.boss-leaving .boss-entrance{left:34%;opacity:1;animation:boss-exit-left 1.45s cubic-bezier(.4,0,.8,.4) forwards}
+.end-screen.boss-leaving .boss-character{filter:grayscale(1) drop-shadow(0 8px 7px #0009)}
+@keyframes boss-exit-left{0%{left:34%;opacity:1;transform:translateX(0)}75%{left:-8%;opacity:1;transform:translateX(-10px)}100%{left:-28%;opacity:0;transform:translateX(-35px)}}
+.end-screen.boss-leaving .money-rain{opacity:0;transition:opacity .35s}
+@media(max-width:640px){
+ .end-screen.final-ready .ending-summary{top:4%;max-height:42vh;width:96vw}
+ .end-screen.final-ready .ending-summary .final-players{gap:5px}
+ .end-screen.final-ready .ending-summary .final-player{padding:7px 5px}
+ .end-screen.final-ready .ending-summary .final-player small{display:none}
+ .end-screen.final-ready .ending-actions{bottom:20px;gap:8px}
+ .end-screen.final-ready .ending-actions .btn{min-width:0;flex:1;max-width:190px;min-height:52px;padding:10px}
+}
